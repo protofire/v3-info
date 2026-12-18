@@ -8,7 +8,7 @@ export const healthClient = new ApolloClient({
 })
 
 export const blockClient = new ApolloClient({
-  uri: `https://graph.swap.w3us.site/subgraphs/name/abstract/blocks`,
+  uri: `https://graph.swap.w3us.site/subgraphs/name/shape/blocks`,
   cache: new InMemoryCache(),
   queryDeduplication: true,
   defaultOptions: {
@@ -23,7 +23,7 @@ export const blockClient = new ApolloClient({
 })
 
 export const client = new ApolloClient({
-  uri: `https://graph.swap.w3us.site/subgraphs/name/abstract/uniswap-v3`,
+  uri: `https://graph.swap.w3us.site/subgraphs/name/shape/uniswap-v3`,
   cache: new InMemoryCache({
     typePolicies: {
       Token: {
@@ -480,7 +480,7 @@ export const cyberBlockClient = new ApolloClient({
 })
 
 export const shapeClient = new ApolloClient({
-  uri: `${GRAPH_NODE_URL}/subgraphs/name/shape/v3-subgraph`,
+  uri: `https://graph.swap.w3us.site/subgraphs/name/shape/uniswap-v3`,
   cache: new InMemoryCache({
     typePolicies: {
       Token: {
@@ -508,7 +508,7 @@ export const shapeClient = new ApolloClient({
 })
 
 export const shapeBlockClient = new ApolloClient({
-  uri: `${GRAPH_NODE_URL}/subgraphs/name/shape/blocks-subgraph`,
+  uri: `https://graph.swap.w3us.site/subgraphs/name/shape/blocks`,
   cache: new InMemoryCache(),
   queryDeduplication: true,
   defaultOptions: {
@@ -810,6 +810,84 @@ export const animeClient = new ApolloClient({
 
 export const animeBlockClient = new ApolloClient({
   uri: `https://graph.swap.w3us.site/subgraphs/name/anime/blocks`,
+  cache: new InMemoryCache(),
+  queryDeduplication: true,
+  defaultOptions: {
+    watchQuery: {
+      fetchPolicy: 'cache-first',
+    },
+    query: {
+      fetchPolicy: 'cache-first',
+      errorPolicy: 'all',
+    },
+  },
+})
+
+export const flowTestnetClient = new ApolloClient({
+  uri: 'https://graph.swap.w3us.site/subgraphs/name/flow-testnet/uniswap-v3',
+  cache: new InMemoryCache({
+    typePolicies: {
+      Token: {
+        keyFields: false,
+      },
+      Pool: {
+        keyFields: false,
+      },
+    },
+  }),
+  queryDeduplication: true,
+  defaultOptions: {
+    watchQuery: {
+      fetchPolicy: 'no-cache',
+    },
+    query: {
+      fetchPolicy: 'no-cache',
+      errorPolicy: 'all',
+    },
+  },
+})
+
+export const flowTestnetBlockClient = new ApolloClient({
+  uri: 'https://graph.swap.w3us.site/subgraphs/name/flow-testnet/blocks',
+  cache: new InMemoryCache(),
+  queryDeduplication: true,
+  defaultOptions: {
+    watchQuery: {
+      fetchPolicy: 'cache-first',
+    },
+    query: {
+      fetchPolicy: 'cache-first',
+      errorPolicy: 'all',
+    },
+  },
+})
+
+export const flowClient = new ApolloClient({
+  uri: 'https://graph.swap.w3us.site/subgraphs/name/flow/uniswap-v3',
+  cache: new InMemoryCache({
+    typePolicies: {
+      Token: {
+        keyFields: false,
+      },
+      Pool: {
+        keyFields: false,
+      },
+    },
+  }),
+  queryDeduplication: true,
+  defaultOptions: {
+    watchQuery: {
+      fetchPolicy: 'no-cache',
+    },
+    query: {
+      fetchPolicy: 'no-cache',
+      errorPolicy: 'all',
+    },
+  },
+})
+
+export const flowBlockClient = new ApolloClient({
+  uri: 'https://graph.swap.w3us.site/subgraphs/name/flow/blocks',
   cache: new InMemoryCache(),
   queryDeduplication: true,
   defaultOptions: {

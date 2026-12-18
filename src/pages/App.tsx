@@ -15,7 +15,7 @@ import PoolPage from './Pool/PoolPage'
 import { ExternalLink, TYPE } from 'theme'
 import { useActiveNetworkVersion, useSubgraphStatus } from 'state/application/hooks'
 import { DarkGreyCard } from 'components/Card'
-import { SUPPORTED_NETWORK_VERSIONS, OptimismNetworkInfo, AbstractNetworkInfo } from 'constants/networks'
+import { SUPPORTED_NETWORK_VERSIONS, OptimismNetworkInfo, DEFAULT_NETWORK } from 'constants/networks'
 import { Link } from 'rebass'
 import { forkConfig } from 'forkConfig'
 
@@ -112,15 +112,11 @@ export default function App() {
   const location = useLocation()
   const [activeNetwork, setActiveNetwork] = useActiveNetworkVersion()
   useEffect(() => {
-    if (location.pathname === '/') {
-      setActiveNetwork(AbstractNetworkInfo)
-    } else {
-      SUPPORTED_NETWORK_VERSIONS.map((n) => {
-        if (location.pathname.includes(n.route.toLocaleLowerCase())) {
-          setActiveNetwork(n)
-        }
-      })
-    }
+    // The network is the first path segment (e.g. /flow-testnet/pools). Anything that is not a
+    // supported network (/, /pools, /ink, ...) falls back to the default network.
+    const segment = location.pathname.split('/')[1]?.toLocaleLowerCase()
+    const network = SUPPORTED_NETWORK_VERSIONS.find((n) => n.route.toLocaleLowerCase() === segment)
+    setActiveNetwork(network ?? DEFAULT_NETWORK)
   }, [location.pathname, setActiveNetwork])
 
   // subgraph health

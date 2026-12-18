@@ -119,6 +119,8 @@ export function getChainPriority(chainId: ChainId): number {
     case ChainId.SHAPE:
     case ChainId.REDSTONE:
     case ChainId.REDSTONE_GARNET:
+    case ChainId.FLOW_MAINNET:
+    case ChainId.FLOW_TESTNET:
       return 0
     case ChainId.MAINNET:
     case ChainId.GOERLI:

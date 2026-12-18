@@ -17,6 +17,7 @@ import INK_LOGO_URL from '../assets/images/ink-logo.png'
 import ANIME_TESTNET_LOGO_URL from '../assets/images/anime-logo.png'
 import ANIME_LOGO_URL from '../assets/images/anime-logo.png'
 import MODE_LOGO_URL from '../assets/images/mode-logo.png'
+import FLOW_LOGO_URL from '../assets/images/flow-logo.png'
 
 export enum SupportedNetwork {
   ETHEREUM,
@@ -38,6 +39,8 @@ export enum SupportedNetwork {
   ANIME_TESTNET,
   MODE,
   ANIME,
+  FLOW_TESTNET,
+  FLOW_MAINNET,
 }
 
 export type NetworkInfo = {
@@ -262,6 +265,31 @@ export const AnimeNetworkInfo: NetworkInfo = {
   imageURL: ANIME_LOGO_URL,
 }
 
+export const FlowTestnetNetworkInfo: NetworkInfo = {
+  chainId: ChainId.FLOW_TESTNET,
+  id: SupportedNetwork.FLOW_TESTNET,
+  route: 'flow-testnet',
+  name: 'Flow EVM Testnet',
+  bgColor: '#00EF8B',
+  primaryColor: '#00EF8B',
+  secondaryColor: '#02D87E',
+  imageURL: FLOW_LOGO_URL,
+}
+
+export const FlowMainnetNetworkInfo: NetworkInfo = {
+  chainId: ChainId.FLOW_MAINNET,
+  id: SupportedNetwork.FLOW_MAINNET,
+  route: 'flow',
+  name: 'Flow Mainnet',
+  bgColor: '#00EF8B',
+  primaryColor: '#00EF8B',
+  secondaryColor: '#02D87E',
+  imageURL: FLOW_LOGO_URL,
+}
+
+// Network shown when the URL does not name a supported network.
+export const DEFAULT_NETWORK: NetworkInfo = ShapeNetworkNetworkInfo
+
 export const SUPPORTED_NETWORK_VERSIONS: NetworkInfo[] = [
   // EthereumNetworkInfo,
   // PolygonNetworkInfo,
@@ -274,12 +302,14 @@ export const SUPPORTED_NETWORK_VERSIONS: NetworkInfo[] = [
   // AbstractTestnetNetworkInfo,
   // CyberNetworkNetworkInfo,
   // BobNetworkNetworkInfo,
-  // ShapeNetworkNetworkInfo,
+  ShapeNetworkNetworkInfo,
   // RedstoneNetworkInfo,
   // RedstoneGarnetNetworkInfo,
   // InkNetworkInfo,
-  AbstractNetworkInfo,
+  // AbstractNetworkInfo,
   // AnimeTestnetNetworkInfo,
   // ModeNetworkInfo,
-  AnimeNetworkInfo,
+  // AnimeNetworkInfo,
+  FlowMainnetNetworkInfo,
+  FlowTestnetNetworkInfo,
 ]
